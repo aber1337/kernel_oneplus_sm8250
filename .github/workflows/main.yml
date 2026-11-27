@@ -24,8 +24,7 @@ jobs:
           rm -rf KernelSU drivers/kernelsu
           REPO_HOST="github.com"
           git clone "https://${REPO_HOST}/KernelSU-Next/KernelSU-Next.git" KernelSU
-          cd KernelSU && git checkout next && cd ..
-          ln -sf ../KernelSU/kernel drivers/kernelsu
+          bash KernelSU/kernel/setup.sh
           echo "CONFIG_KSU=y" >> arch/arm64/configs/vendor/oplus-stock_defconfig
 
       - name: Compile Kernel
