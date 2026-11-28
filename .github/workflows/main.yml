@@ -35,6 +35,7 @@ jobs:
           HOST="github.com"
           git clone "https://${HOST}/KernelSU-Next/KernelSU-Next.git" KernelSU
           bash KernelSU/kernel/setup.sh legacy
+          sed -i 's/ksu_handle_execveat_sucompat/ksu_handle_execve_sucompat/g' fs/exec.c || true
 
       - name: Configure and Compile Kernel
         run: |
@@ -56,6 +57,7 @@ jobs:
 
           scripts/config --file out/.config \
             -e KSU \
+            -e KSU_MANUAL_HOOK \
             -d KSU_DEBUG \
             -d LTO_CLANG \
             -d THINLTO
