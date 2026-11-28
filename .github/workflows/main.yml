@@ -32,6 +32,7 @@ jobs:
           export ARCH=arm64
           export SUBARCH=arm64
           make O=out ARCH=arm64 vendor/oplus-stock_defconfig
+          yes "" | make O=out ARCH=arm64 olddefconfig
           make -j$(nproc --all) O=out \
             ARCH=arm64 \
             CC=clang \
