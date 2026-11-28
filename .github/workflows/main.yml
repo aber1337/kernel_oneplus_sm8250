@@ -29,12 +29,12 @@ jobs:
           tar -xzf clang.tar.gz
           rm clang.tar.gz
 
-      - name: Integrate KernelSU Next
+      - name: Integrate KernelSU Next Legacy
         run: |
           rm -rf KernelSU drivers/kernelsu
           HOST="github.com"
           git clone "https://${HOST}/KernelSU-Next/KernelSU-Next.git" KernelSU
-          bash KernelSU/kernel/setup.sh
+          bash KernelSU/kernel/setup.sh legacy
 
       - name: Configure and Compile Kernel
         run: |
